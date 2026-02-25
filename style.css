@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    background: black;
+    font-family: Georgia, serif;
+    color: gold;
+    text-align: center;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, #1a1a1a 0%, black 70%);
+}
+
+#intro {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#gallery, #ending {
+    display: none;
+}
+
+#gallery {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* CENTER WRAPPER */
+.center-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 80px;
+}
+
+/* CENTER IMAGES */
+#photo8, #photo10 {
+    width: 35vw;
+    max-width: 250px;
+    opacity: 0;
+    transition: transform 2s ease, opacity 1.5s ease;
+}
+
+/* Start positions */
+#photo8 {
+    transform: translateX(-200px) rotate(-90deg);
+}
+
+#photo10 {
+    transform: translateX(200px) rotate(90deg);
+}
+
+/* Visible state */
+/* FINAL STATE */
+#photo8.show {
+    transform: rotate(-90deg);
+    opacity: 1;
+}
+
+#photo10.show {
+    transform: rotate(90deg);
+    opacity: 1;
+}
+
+/* Surround images */
+.surround {
+    position: absolute;
+    width: 18vw;
+    max-width: 150px;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* Layout rectangle */
+.top-left { top: 5%; left: 8%; }
+.top-mid-left { top: 5%; left: 30%; transform: rotate(90deg); }
+.top-mid-right { top: 5%; right: 30%; transform: rotate(-90deg); }
+.top-right { top: 5%; right: 8%; }
+
+.mid-left { top: 40%; left: 3%; }
+.mid-right { top: 40%; right: 3%; }
+
+.bottom-left { bottom: 5%; left: 15%; }
+.bottom-right { bottom: 5%; right: 15%; }
+
+#ending {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+
+    #photo8, #photo10 {
+        width: 40vw;
+    }
+
+    .surround {
+        width: 22vw;
+    }
+}
+
+button{
+    height: 45px;
+}
+
+#photo8.show, 
+#photo10.show {
+    box-shadow: 0 0 40px gold;
+}
+
+@keyframes slowZoom {
+    from {
+        transform: scale(1) rotate(-90deg);
+    }
+    to {
+        transform: scale(1.08) rotate(-90deg);
+    }
+}
